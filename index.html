@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; connect-src 'self' https:; frame-src https:;">
+    <title>TRIXON SIM DB PRO</title>
+    <link rel="shortcut icon" href="assets/favicon.jpg">
+
+    <style>
+        :root {
+            --bg: #03060d;
+            --bg2: #07101d;
+            --panel: rgba(8, 15, 28, 0.72);
+            --panel-strong: rgba(10, 19, 35, 0.9);
+            --stroke: rgba(96, 165, 250, 0.16);
+            --stroke-strong: rgba(96, 165, 250, 0.28);
+            --primary: #3b82f6;
+            --primary-2: #0ea5e9;
+            --primary-3: #60a5fa;
+            --primary-soft: rgba(59, 130, 246, 0.18);
+            --text: #f8fbff;
+            --muted: #b8c7df;
+            --success: #93c5fd;
+            --danger: #bfdbfe;
+            --shadow: 0 12px 40px rgba(0, 0, 0, .48);
+            --glow: 0 0 22px rgba(59, 130, 246, .22);
+            --input-bg: rgba(255, 255, 255, .03);
+            --input-border: rgba(148, 163, 184, 0.16);
+            --chip-bg: rgba(255, 255, 255, .05);
+            --chip-hover: rgba(59, 130, 246, .12);
+            --badge-bg: rgba(59, 130, 246, .12);
+            --badge-text: #dbeafe;
+            --dark-btn-a: #0f172a;
+            --dark-btn-b: #000000;
+            --grid-line: rgba(96, 165, 250, .06);
+        }
+
+        body.light-mode {
+            --bg: #eef6ff;
+            --bg2: #dcecff;
+            --panel: rgba(255, 255, 255, 0.76);
+            --panel-strong: rgba(255, 255, 255, 0.92);
+            --stroke: rgba(30, 64, 175, 0.10);
+            --stroke-strong: rgba(30, 64, 175, 0.18);
+            --primary: #2563eb;
+            --primary-2: #0284c7;
+            --primary-3: #1d4ed8;
+            --primary-soft: rgba(37, 99, 235, 0.12);
+            --text: #08111d;
+            --muted: #526277;
+            --success: #1d4ed8;
+            --danger: #075985;
+            --shadow: 0 12px 36px rgba(15, 23, 42, 0.10);
+            --glow: 0 0 18px rgba(37, 99, 235, .14);
+            --input-bg: rgba(15, 23, 42, .03);
+            --input-border: rgba(15, 23, 42, .09);
+            --chip-bg: rgba(15, 23, 42, .04);
+            --chip-hover: rgba(37, 99, 235, .10);
+            --badge-bg: rgba(37, 99, 235, .09);
+            --badge-text: #1d4ed8;
+            --dark-btn-a: #2563eb;
+            --dark-btn-b: #0f172a;
+            --grid-line: rgba(37, 99, 235, .05);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            background:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+                radial-gradient(circle at top left, var(--primary-soft), transparent 26%),
+                radial-gradient(circle at bottom right, rgba(14, 165, 233, .10), transparent 24%),
+                linear-gradient(135deg, var(--bg), var(--bg2));
+            background-size: 26px 26px, 26px 26px, auto, auto, auto;
+            transition: background .35s ease, color .35s ease;
+            overflow-x: hidden;
+        }
+
+        #particles {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: .9;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 0%, rgba(59, 130, 246, .10), transparent 26%),
+                radial-gradient(circle at 100% 100%, rgba(14, 165, 233, .08), transparent 24%);
+            z-index: 0;
+        }
+
+        .app {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 18px;
+            padding-bottom: 110px;
+        }
+
+        .top-actions {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 1002;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            max-width: calc(100vw - 32px);
+        }
+
+        .theme-btn,
+        .clear-btn,
+        .export-btn {
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            color: #fff;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            transition: transform .2s ease, opacity .2s ease, filter .2s ease, box-shadow .3s ease;
+        }
+
+        .theme-btn,
+        .export-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            box-shadow: 0 10px 24px rgba(37, 99, 235, .24), var(--glow);
+        }
+
+        .clear-btn {
+            background: linear-gradient(135deg, #111827, #000000);
+        }
+
+        body.light-mode .clear-btn {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+        }
+
+        .theme-btn:hover,
+        .clear-btn:hover,
+        .export-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        .glass-card {
+            background: var(--panel);
+            border: 1px solid var(--stroke);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(255, 255, 255, .04), transparent 32%, rgba(59, 130, 246, .03));
+        }
+
+        .cyber-border::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(96, 165, 250, .35), transparent 35%, rgba(14, 165, 233, .25), transparent 70%, rgba(96, 165, 250, .35));
+            -webkit-mask:
+                linear-gradient(#000 0 0) content-box,
+                linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: .9;
+        }
+
+        .hero {
+            margin-top: 78px;
+            border-radius: 28px;
+            padding: 28px 18px 22px;
+            text-align: center;
+        }
+
+        .hero-ring {
+            width: 128px;
+            height: 128px;
+            margin: 0 auto;
+            border-radius: 24px;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2), var(--primary-3));
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 0 30px rgba(59, 130, 246, .20);
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+
+        .hero-logo {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            object-fit: cover;
+            display: block;
+            background: #07101d;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 0 24px rgba(59, 130, 246, .18);
+            }
+
+            50% {
+                box-shadow: 0 0 0 1px rgba(255, 255, 255, .10), 0 0 38px rgba(59, 130, 246, .28);
+            }
+        }
+
+        .title {
+            margin-top: 16px;
+            font-size: 31px;
+            font-weight: 900;
+            letter-spacing: .6px;
+            line-height: 1.12;
+            color: var(--text);
+            text-transform: uppercase;
+        }
+
+        .title span {
+            background: linear-gradient(135deg, var(--primary-3), var(--primary), var(--primary-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+        }
+
+        .subtitle {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-line {
+            width: 92px;
+            height: 4px;
+            border-radius: 999px;
+            margin: 14px auto 0;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--primary-2), transparent);
+            box-shadow: var(--glow);
+        }
+
+        .clock-box {
+            margin-top: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, .08);
+            border: 1px solid var(--stroke-strong);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .clock-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary-2);
+            box-shadow: 0 0 10px var(--primary-2);
+            animation: blinkDot 1.2s infinite;
+        }
+
+        @keyframes blinkDot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .4;
+                transform: scale(.8);
+            }
+        }
+
+        .searchbox,
+        .history-box {
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 24px;
+        }
+
+        .label-row,
+        .history-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .label,
+        .history-title {
+            font-size: 13px;
+            color: var(--text);
+            font-weight: 800;
+            letter-spacing: .3px;
+            text-transform: uppercase;
+        }
+
+        .record-badge {
+            display: none;
+            padding: 7px 11px;
+            border-radius: 999px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 900;
+            border: 1px solid var(--stroke-strong);
+            box-shadow: inset 0 0 12px rgba(59, 130, 246, .05);
+            position: relative;
+            z-index: 1;
+        }
+
+        .input-wrap {
+            position: relative;
+            margin-bottom: 14px;
+            z-index: 1;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 15px;
+            border-radius: 16px;
+            border: 1px solid var(--input-border);
+            background: var(--input-bg);
+            color: var(--text);
+            outline: none;
+            font-size: 15px;
+            transition: .25s ease;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .01);
+        }
+
+        input::placeholder {
+            color: #8ea3bf;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-soft), 0 0 20px rgba(59, 130, 246, .10);
+        }
+
+        .typing-hint {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary-3);
+            pointer-events: none;
+            opacity: .9;
+        }
+
+        .search-info {
+            position: relative;
+            z-index: 1;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.8;
+            background: rgba(59, 130, 246, .05);
+            border: 1px solid rgba(59, 130, 246, .10);
+            border-radius: 16px;
+            padding: 13px;
+            margin-bottom: 14px;
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .search-btn,
+        .secondary-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            box-shadow: 0 10px 24px rgba(37, 99, 235, .22), var(--glow);
+        }
+
+        .secondary-btn {
+            background: linear-gradient(135deg, var(--dark-btn-a), var(--dark-btn-b));
+            box-shadow: 0 10px 24px rgba(2, 6, 23, .25);
+        }
+
+        .search-btn:hover,
+        .secondary-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+        }
+
+        .search-btn:disabled,
+        .secondary-btn:disabled,
+        .theme-btn:disabled,
+        .clear-btn:disabled,
+        .export-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #status {
+            position: relative;
+            z-index: 1;
+            margin-top: 14px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text);
+            min-height: 20px;
+        }
+
+        .status-success {
+            color: var(--success) !important;
+        }
+
+        .status-danger {
+            color: var(--danger) !important;
+        }
+
+        .history-list {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .history-chip {
+            border: 1px solid var(--stroke);
+            background: var(--chip-bg);
+            color: var(--text);
+            padding: 10px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: .2s ease;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .02);
+        }
+
+        .history-chip:hover {
+            background: var(--chip-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--glow);
+        }
+
+        .empty-history {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .result {
+            position: relative;
+            margin-top: 18px;
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--panel-strong);
+            border: 1px solid var(--stroke);
+            box-shadow: var(--shadow);
+            animation: fadeUp .35s ease;
+        }
+
+        .result::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(255, 255, 255, .03), transparent 30%, rgba(14, 165, 233, .03));
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-header {
+            position: relative;
+            padding: 15px;
+            font-weight: 900;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: #fff;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .08);
+        }
+
+        table {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--stroke);
+            font-size: 14px;
+            vertical-align: top;
+            word-break: break-word;
+        }
+
+        td:first-child {
+            width: 34%;
+            color: var(--primary-3);
+            font-weight: 900;
+            letter-spacing: .3px;
+        }
+
+        .copy-grid {
+            position: relative;
+            z-index: 1;
+            padding: 12px 14px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .mini-btn {
+            border: 1px solid rgba(255, 255, 255, .05);
+            border-radius: 14px;
+            padding: 11px 10px;
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: .2px;
+            cursor: pointer;
+            transition: .2s ease;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .02);
+        }
+
+        .mini-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+            box-shadow: var(--glow);
+        }
+
+        body.light-mode .mini-btn {
+            background: linear-gradient(135deg, #1d4ed8, #0f172a);
+            color: #ffffff;
+        }
+
+        .map {
+            position: relative;
+            z-index: 1;
+            padding: 14px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 210px;
+            border: 1px solid var(--stroke);
+            border-radius: 16px;
+            background: #111;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03);
+        }
+
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .map-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: .2px;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            transition: .2s ease;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, .18);
+        }
+
+        .map-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #111827, #000000);
+        }
+
+        body.light-mode .copy-btn {
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+        }
+
+        .footer {
+            margin-top: 26px;
+            padding: 18px 10px 6px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: .4px;
+        }
+
+        .whatsapp-button {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 12px 24px rgba(37, 99, 235, .28), var(--glow);
+            z-index: 1000;
+            transition: transform .2s ease, filter .2s ease;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.08);
+            filter: brightness(1.05);
+        }
+
+        .whatsapp-button img {
+            width: 60%;
+            height: 60%;
+            filter: brightness(0) invert(1);
+        }
+
+        .loader {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, .25);
+            border-top: 2px solid #ffffff;
+            border-radius: 50%;
+            display: inline-block;
+            animation: spin .8s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media print {
+
+            .top-actions,
+            .whatsapp-button,
+            .history-box,
+            .action-row,
+            #status,
+            .copy-grid,
+            .btn-row,
+            .clock-box,
+            #particles {
+                display: none !important;
+            }
+
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+
+            .searchbox,
+            .result,
+            .hero {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                background: #ffffff !important;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .title {
+                font-size: 25px;
+            }
+
+            .hero-ring {
+                width: 108px;
+                height: 108px;
+            }
+
+            td:first-child {
+                width: 38%;
+            }
+
+            .copy-grid,
+            .action-row {
+                grid-template-columns: 1fr;
+            }
+
+            .top-actions {
+                left: 16px;
+            }
+
+            .typing-hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles"></canvas>
+
+    <div class="top-actions">
+        <button class="theme-btn" id="themeToggleBtn">☀️ DAY</button>
+        <button class="export-btn" id="exportBtn">EXPORT PDF</button>
+        <button class="clear-btn" id="topClearBtn">CLEAR</button>
+    </div>
+
+    <div class="app">
+        <div class="hero glass-card cyber-border">
+            <div class="hero-ring">
+                <img class="hero-logo" src="assets/favicon.jpg" alt="Logo">
+            </div>
+            <div class="title">TRIXON - <span>SIM DATABASE</span></div>
+            <div class="subtitle">
+                Premium Sim Database Tool With Location Feature. CNIC Copy Name Copy And Go To Live Google Map Button Copy Google Map Link Button Much More.
+            </div>
+            <div class="hero-line"></div>
+            <div class="clock-box">
+                <span class="clock-dot"></span>
+                <span id="liveClock">00:00:00</span>
+            </div>
+        </div>
+
+        <div class="searchbox glass-card cyber-border">
+            <div class="label-row">
+                <label class="label" for="phoneInput">Enter Number</label>
+                <div class="record-badge" id="recordBadge">0 Records</div>
+            </div>
+
+            <div class="input-wrap">
+                <input id="phoneInput" type="text" placeholder="Eg. 3331933233" maxlength="11" inputmode="numeric">
+                <span class="typing-hint" id="typingHint">READY</span>
+            </div>
+
+            <div class="search-info">
+                🔍 Enter Any Pakistan Number Without Zero(0) Like 3331933233.. <br>
+                🖲️ Finder: <b>TRIXON SIM DB PRO</b><br><br>
+            </div>
+
+            <div class="action-row">
+                <button class="search-btn" id="searchBtn">SEARCH DATABASE</button>
+                <button class="secondary-btn" id="clearBtn">CLEAR RESULTS</button>
+            </div>
+
+            <div id="status"></div>
+        </div>
+
+        <div class="history-box glass-card cyber-border">
+            <div class="history-top">
+                <div class="history-title">Recent Searches</div>
+                <button class="secondary-btn" id="clearHistoryBtn" style="padding:10px 12px;font-size:12px;">CLEAR HISTORY</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="empty-history">No recent searches yet.</div>
+            </div>
+        </div>
+
+        <div id="results"></div>
+
+        <div class="footer">
+            © COPYRIGHT 2023 | TRIXON SIM DB PRO
+        </div>
+    </div>
+
+    <a class="whatsapp-button" href="https://whatsapp.com/channel/0029VbAgvSZ4dTnBR0XGB61P" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+
+    <script>
+        const API = "https://howler-database-api.vercel.app/api/lookup?phone=";
+
+        const themeBtn = document.getElementById("themeToggleBtn");
+        const exportBtn = document.getElementById("exportBtn");
+        const phoneInput = document.getElementById("phoneInput");
+        const searchBtn = document.getElementById("searchBtn");
+        const clearBtn = document.getElementById("clearBtn");
+        const topClearBtn = document.getElementById("topClearBtn");
+        const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+        const statusBox = document.getElementById("status");
+        const resultsBox = document.getElementById("results");
+        const recordBadge = document.getElementById("recordBadge");
+        const historyList = document.getElementById("historyList");
+        const liveClock = document.getElementById("liveClock");
+        const typingHint = document.getElementById("typingHint");
+
+        function updateThemeButton() {
+            themeBtn.innerText = document.body.classList.contains("light-mode") ? "🌙 NIGHT" : "☀️ DAY";
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("light-mode");
+            localStorage.setItem("theme", document.body.classList.contains("light-mode") ? "light" : "dark");
+            updateThemeButton();
+        }
+
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "light") {
+            document.body.classList.add("light-mode");
+        }
+        updateThemeButton();
+        themeBtn.addEventListener("click", toggleTheme);
+
+        function updateClock() {
+            const now = new Date();
+            const time = now.toLocaleTimeString("en-US", {
+                hour12: false,
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+            liveClock.textContent = time;
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        function setStatus(message, type = "") {
+            statusBox.className = "";
+            statusBox.textContent = message || "";
+            if (type === "success") statusBox.classList.add("status-success");
+            if (type === "danger") statusBox.classList.add("status-danger");
+        }
+
+        function updateBadge(count) {
+            if (count > 0) {
+                recordBadge.style.display = "inline-flex";
+                recordBadge.textContent = count + (count === 1 ? " Record" : " Records");
+            } else {
+                recordBadge.style.display = "none";
+                recordBadge.textContent = "0 Records";
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, function(m) {
+                return ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                })[m];
+            });
+        }
+
+        function copyText(text, label = "Text") {
+            navigator.clipboard.writeText(String(text || ""))
+                .then(() => alert(label + " copied"))
+                .catch(() => alert("Copy failed"));
+        }
+
+        function clearAll() {
+            phoneInput.value = "";
+            resultsBox.innerHTML = "";
+            setStatus("");
+            updateBadge(0);
+            updateTypingHint();
+            phoneInput.focus();
+        }
+
+        function getHistory() {
+            try {
+                return JSON.parse(localStorage.getItem("ck_history") || "[]");
+            } catch {
+                return [];
+            }
+        }
+
+        function saveHistory(number) {
+            let history = getHistory();
+            history = history.filter(item => item !== number);
+            history.unshift(number);
+            history = history.slice(0, 8);
+            localStorage.setItem("ck_history", JSON.stringify(history));
+            renderHistory();
+        }
+
+        function clearHistory() {
+            localStorage.removeItem("ck_history");
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const history = getHistory();
+            historyList.innerHTML = "";
+
+            if (!history.length) {
+                historyList.innerHTML = `<div class="empty-history">No recent searches yet.</div>`;
+                return;
+            }
+
+            history.forEach(item => {
+                const chip = document.createElement("button");
+                chip.className = "history-chip";
+                chip.textContent = item;
+                chip.addEventListener("click", () => {
+                    phoneInput.value = item;
+                    updateTypingHint();
+                    search();
+                });
+                historyList.appendChild(chip);
+            });
+        }
+
+        function updateTypingHint() {
+            const len = phoneInput.value.length;
+            if (!len) {
+                typingHint.textContent = "READY";
+            } else if (len < 11) {
+                typingHint.textContent = "TYPING " + len + "/11";
+            } else {
+                typingHint.textContent = "LOCKED";
+            }
+        }
+
+        function renderResults(data) {
+            resultsBox.innerHTML = "";
+            updateBadge(data.result.length);
+
+            data.result.forEach((r, i) => {
+                const name = escapeHtml(r.name || "N/A");
+                const cnic = escapeHtml(r.cnic || "N/A");
+                const mobile = escapeHtml(r.mobile || "N/A");
+                const address = escapeHtml(r.address || "N/A");
+
+                const rawName = r.name || "N/A";
+                const rawCnic = r.cnic || "N/A";
+                const rawMobile = r.mobile || "N/A";
+                const rawAddress = r.address || "Pakistan";
+
+                const mapUrl = "https://www.google.com/maps?q=" + encodeURIComponent(rawAddress);
+
+                const card = document.createElement("div");
+                card.className = "result cyber-border";
+
+                card.innerHTML = `
+          <div class="result-header">Record ${i + 1}</div>
+
+          <table>
+            <tr><td>NAME</td><td>${name}</td></tr>
+            <tr><td>CNIC</td><td>${cnic}</td></tr>
+            <tr><td>MOBILE</td><td>${mobile}</td></tr>
+            <tr><td>ADDRESS</td><td>${address}</td></tr>
+          </table>
+
+          <div class="copy-grid">
+            <button class="mini-btn" data-copy="${escapeHtml(rawCnic)}" data-label="CNIC">COPY CNIC</button>
+            <button class="mini-btn" data-copy="${escapeHtml(rawMobile)}" data-label="Mobile">COPY MOBILE</button>
+            <button class="mini-btn" data-copy="${escapeHtml(rawAddress)}" data-label="Address">COPY ADDRESS</button>
+            <button class="mini-btn" data-copy="${escapeHtml(rawName)}" data-label="Name">COPY NAME</button>
+          </div>
+
+          <div class="map">
+            <iframe loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(rawAddress)}&output=embed"></iframe>
+            <div class="btn-row">
+              <a class="map-btn" href="${mapUrl}" target="_blank">OPEN IN GOOGLE MAPS</a>
+              <button class="map-btn copy-btn" data-copy="${escapeHtml(mapUrl)}" data-label="Map link">COPY MAP LINK</button>
+            </div>
+          </div>
+        `;
+
+                resultsBox.appendChild(card);
+            });
+        }
+
+        async function search() {
+            const num = phoneInput.value.trim();
+
+            if (!/^3\d{9,10}$/.test(num)) {
+                resultsBox.innerHTML = "";
+                updateBadge(0);
+                setStatus("Please enter a valid Pakistani number like 321xxxxxxx", "danger");
+                return;
+            }
+
+            searchBtn.disabled = true;
+            clearBtn.disabled = true;
+            topClearBtn.disabled = true;
+            exportBtn.disabled = true;
+            statusBox.className = "";
+            statusBox.innerHTML = `<span class="loader"></span>Searching database...`;
+            resultsBox.innerHTML = "";
+            updateBadge(0);
+
+            try {
+                const res = await fetch(API + encodeURIComponent(num));
+                const data = await res.json();
+
+                if (!data.success || !Array.isArray(data.result) || data.result.length === 0) {
+                    setStatus("No Record Found", "danger");
+                    updateBadge(0);
+                    return;
+                }
+
+                saveHistory(num);
+                setStatus(`Found ${data.result.length} record(s)`, "success");
+                renderResults(data);
+            } catch (err) {
+                setStatus("API Offline or request blocked", "danger");
+                updateBadge(0);
+            } finally {
+                searchBtn.disabled = false;
+                clearBtn.disabled = false;
+                topClearBtn.disabled = false;
+                exportBtn.disabled = false;
+            }
+        }
+
+        function exportPDF() {
+            if (!resultsBox.innerHTML.trim()) {
+                alert("No results to export");
+                return;
+            }
+            window.print();
+        }
+
+        searchBtn.addEventListener("click", search);
+        clearBtn.addEventListener("click", clearAll);
+        topClearBtn.addEventListener("click", clearAll);
+        exportBtn.addEventListener("click", exportPDF);
+        clearHistoryBtn.addEventListener("click", clearHistory);
+
+        phoneInput.addEventListener("keydown", function(e) {
+            if (e.key === "Enter") search();
+        });
+
+        phoneInput.addEventListener("input", function() {
+            this.value = this.value.replace(/[^\d]/g, "");
+            updateTypingHint();
+        });
+        updateTypingHint();
+
+        document.addEventListener("click", function(e) {
+            const btn = e.target.closest("[data-copy]");
+            if (!btn) return;
+
+            const value = btn.getAttribute("data-copy") || "";
+            const label = btn.getAttribute("data-label") || "Text";
+            copyText(value, label);
+        });
+
+        renderHistory();
+
+        const canvas = document.getElementById("particles");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+        const particleCount = 45;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 2.2 + 0.8
+                });
+            }
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const light = document.body.classList.contains("light-mode");
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = light ? "rgba(37,99,235,0.28)" : "rgba(96,165,250,0.34)";
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const q = particles[j];
+                    const dx = p.x - q.x;
+                    const dy = p.y - q.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(q.x, q.y);
+                        ctx.strokeStyle = light ?
+                            `rgba(37,99,235,${0.10 * (1 - dist / 120)})` :
+                            `rgba(96,165,250,${0.14 * (1 - dist / 120)})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(drawParticles);
+        }
+
+        resizeCanvas();
+        createParticles();
+        drawParticles();
+        window.addEventListener("resize", () => {
+            resizeCanvas();
+            createParticles();
+        });
+    </script>
+</body>
+
+</html>
